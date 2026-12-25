@@ -12,3 +12,8 @@ scoreboard objectives add temp_oro dummy
 scoreboard objectives add total_plata dummy
 scoreboard objectives add 36 dummy
 scoreboard players set #constante 36 36
+
+# Sistema de invasiones
+scoreboard objectives add invasion_wave dummy
+scoreboard objectives add invasion_variant dummy
+scoreboard objectives add invasion_remaining dummy
