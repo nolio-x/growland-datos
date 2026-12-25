@@ -9,7 +9,7 @@ execute as @e[limit=1,x=5,y=69,z=0,distance=..1,nbt={Item:{components:{"minecraf
 execute as @e[x=5,y=69,z=0,distance=..1,nbt={Item:{components:{"minecraft:custom_model_data": {strings:["moneda_plata"]}}}}] at @s if score #banco total_plata matches 100.. run particle minecraft:totem_of_undying ~ ~1 ~ 0.5 0.5 0.5 0.2 50 force
 
 # Te doy 1 moneda si hay 100 de plata
-execute as @e[limit=1,x=5,y=69,z=0,distance=..1,nbt={Item:{components:{"minecraft:custom_model_data": {strings:["moneda_plata"]}}}}] at @s if score #banco total_plata matches 100.. run summon item ~ ~1 ~ {Item:{count:1,id:gold_nugget,components:{"minecraft:custom_model_data": {strings:["moneda_oro"]},lore:['{"italic":false,"text":"Moneda oficial"}','{"text":"Equivale a 100 monedas de plata","italic":false}'],custom_name:'{"text":"Moneda de oro","bold":true,"color":"gold","italic":false}'}}}
+execute as @e[limit=1,x=5,y=69,z=0,distance=..1,nbt={Item:{components:{"minecraft:custom_model_data": {strings:["moneda_plata"]}}}}] at @s if score #banco total_plata matches 100.. run summon item ~ ~1 ~ {Item:{count:1,id:"minecraft:gold_nugget",components:{"minecraft:custom_model_data": {strings:["moneda_oro"]},"minecraft:lore":['{"italic":false,"text":"Moneda oficial"}','{"text":"Equivale a 100 monedas de plata","italic":false}'],"minecraft:custom_name":'{"text":"Moneda de oro","bold":true,"color":"gold","italic":false}'}}}
 
 # Eliminar del suelo 100 monedas
 execute if score #banco total_plata matches 100 as @e[x=5,y=69,z=0,distance=..1,nbt={Item:{components:{"minecraft:custom_model_data": {strings:["moneda_plata"]}}}}] run kill @s

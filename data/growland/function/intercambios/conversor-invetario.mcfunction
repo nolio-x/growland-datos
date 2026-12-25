@@ -1,5 +1,5 @@
-execute store result score @s temp_plata run clear @s minecraft:iron_nugget[minecraft:custom_model_data={strings:[moneda_plata]}] 0
+execute store result score @s temp_plata run clear @s minecraft:iron_nugget[minecraft:custom_model_data={strings:["moneda_plata"]}] 0
 execute if score @s temp_plata matches 100.. run playsound minecraft:entity.player.levelup master @s ~ ~ ~ 1 0
 execute if score @s temp_plata matches 100.. run tellraw @s {"text":"Has cambiado 100 platas por 1 oro.","color":"gold"}
-execute if score @s temp_plata matches 100.. run give @s minecraft:gold_nugget[lore=['{"text":"Moneda oficial","italic":false}','{"text":"Equivale a 100 monedas de plata","italic":false}'],minecraft:custom_name='{"text":"Moneda de oro","bold":true,"color":"gold","italic":false}',minecraft:custom_model_data={strings:[moneda_oro]}] 1
-execute if score @s temp_plata matches 100.. run clear @s minecraft:iron_nugget[custom_model_data={strings:["moneda_plata"]}] 100
+execute if score @s temp_plata matches 100.. run give @s minecraft:gold_nugget[minecraft:lore=['{"text":"Moneda oficial","italic":false}','{"text":"Equivale a 100 monedas de plata","italic":false}'],minecraft:custom_name='{"text":"Moneda de oro","bold":true,"color":"gold","italic":false}',minecraft:custom_model_data={strings:["moneda_oro"]}] 1
+execute if score @s temp_plata matches 100.. run clear @s minecraft:iron_nugget[minecraft:custom_model_data={strings:["moneda_plata"]}] 100
