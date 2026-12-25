@@ -1,0 +1,84 @@
+name: Publish Growland Data Pack
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Validate Data Pack
+        run: |
+          if [ ! -f pack.mcmeta ] || [ ! -d data ]; then
+            echo "Error: pack.mcmeta o data no encontrados en la raiz"
+            exit 1
+          fi
+
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          pack_meta = Path("pack.mcmeta")
+          json.loads(pack_meta.read_text(encoding="utf-8"))
+
+          json_files = list(Path("data").rglob("*.json"))
+          for json_file in json_files:
+              json.loads(json_file.read_text(encoding="utf-8"))
+
+          print(f"pack.mcmeta valido; {len(json_files)} archivos JSON de data validos")
+          PY
+
+      - name: Prepare Data Pack
+        run: |
+          mkdir -p dist
+          zip -r dist/growland-datos.zip . \
+            -x ".git/*" \
+               ".github/*" \
+               "README.md" \
+               ".gitignore" \
+               "dist/*"
+
+      - name: Calculate SHA-1
+        id: hash
+        run: |
+          HASH=$(sha1sum dist/growland-datos.zip | cut -d ' ' -f 1)
+          echo "sha1=$HASH" >> "$GITHUB_OUTPUT"
+          echo "SHA-1: $HASH"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.sha }}
+          name: Paquete de Datos de Growland - ${{ github.sha }}
+          files: dist/growland-datos.zip
+          make_latest: true
+          generate_release_notes: true
+
+      - name: Generate download information
+        env:
+          SHA1: ${{ steps.hash.outputs.sha1 }}
+        run: |
+          TAG="build-${GITHUB_SHA}"
+          URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/growland-datos.zip"
+
+          {
+            echo "## Growland Data Pack"
+            echo ""
+            echo "**Commit:** ${GITHUB_SHA}"
+            echo ""
+            echo "**Download URL:**"
+            echo "\`$URL\`"
+            echo ""
+            echo "**SHA-1:**"
+            echo "\`${SHA1}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
