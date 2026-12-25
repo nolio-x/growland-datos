@@ -3,6 +3,7 @@ name: Publish Growland Data Pack
 on:
   push:
     branches:
+      - master
       - main
   workflow_dispatch:
 
