@@ -1,0 +1,5 @@
+execute store result score #banco temp_papas run data get entity @s Item.count
+execute if score @e[tag=banco,limit=1] temp_papas matches 64 run playsound minecraft:entity.player.levelup master @a[distance=..10] ~ ~ ~ 123 0
+execute if score @e[tag=banco,limit=1] temp_papas matches 64 run particle minecraft:totem_of_undying ~ ~1 ~ 0.5 0.5 0.5 0.2 50 force
+execute if score @e[tag=banco,limit=1] temp_papas matches 64 run summon item ~ ~1 ~ {Item:{count:1,id:gold_nugget,components:{"minecraft:custom_model_data": {strings:["moneda_oro"]},lore:['{"italic":false,"text":"Moneda oficial"}','{"text":"Equivale a 100 monedas de plata","italic":false}'],custom_name:'{"text":"Moneda de oro","bold":true,"color":"gold","italic":false}'}}}
+execute if score @e[tag=banco,limit=1] temp_papas matches 64 run kill @s
